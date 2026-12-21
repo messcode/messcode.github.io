@@ -10,4 +10,5 @@ const papers=readFileSync('dist/papers/index.html','utf8');
 assert(papers.includes('10.1038/s41467-026-76829-1'));
 assert(papers.includes('10.1109/TPAMI.2026.3658839'));
 assert(papers.includes('10.1098/rsif.2025.1289'));
+assert(!existsSync('dist/essays/ci-math-fixture/index.html'),'CI fixture leaked into final build');
 console.log('Static route, publication, and asset smoke checks passed.');

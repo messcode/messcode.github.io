@@ -16,9 +16,26 @@ jobs:
         with:
           node-version: 24
       - name: Install
-        run: npm install --no-audit --no-fund
+        run: |
+          if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+      - name: Capture dependency lock
+        uses: actions/upload-artifact@v4
+        with:
+          name: learnable-dependency-lock
+          path: package-lock.json
+      - name: Verify essay rendering
+        run: node scripts/check-essays.mjs
       - run: npm run build
       - run: npm test
+      - name: Install preview browser
+        run: npx playwright install --with-deps chromium
+      - name: Browser smoke test and screenshots
+        run: node scripts/browser-preview.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: learnable-browser-preview
+          path: preview/
       - uses: actions/upload-artifact@v4
         with:
           name: learnable-static-preview

@@ -12,6 +12,10 @@
     "astro": "7.5.2",
     "remark-math": "6.0.0",
     "rehype-katex": "7.0.1",
-    "katex": "0.16.27"
+    "katex": "0.16.27",
+    "@astrojs/markdown-remark": "7.4.0"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1"
   }
 }
