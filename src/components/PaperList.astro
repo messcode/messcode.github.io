@@ -1,0 +1,12 @@
+---
+const { papers, compact = false } = Astro.props;
+---
+<ul class="paper-list">
+{papers.map(p=><li class="paper">
+  <h3><a href={p.url}>{p.title}</a></h3>
+  {!compact && <p class="meta">{p.authors}</p>}
+  <p class="meta"><em>{p.venue}</em> · {p.year}</p>
+  {p.summary && compact && <p>{p.summary}</p>}
+  {!compact && <p class="links"><a href={p.url}>Paper</a>{p.code && <a href={p.code}>Code</a>}{p.slides && <a href={p.slides}>Slides</a>}</p>}
+</li>)}
+</ul>

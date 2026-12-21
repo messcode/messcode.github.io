@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const essays=(await getCollection('essays',({data})=>!data.draft)).sort((a,b)=>b.data.date.getTime()-a.data.date.getTime());
+---
+<Base title="Essays"><h1>Essays</h1>
+<p class="lead">Occasional essays on learning, inference, and scientific discovery.</p>
+{essays.length ? <ul class="essay-list">{essays.map(e=><li><h2><a href={'/essays/'+e.id+'/'}>{e.data.title}</a></h2><p class="meta"><time datetime={e.data.date.toISOString()}>{e.data.date.toISOString().slice(0,10)}</time> · {e.data.lang==='zh-CN'?'中文':'English'}</p><p>{e.data.description}</p></li>)}</ul> : <p class="muted">No essays published yet.</p>}
+</Base>

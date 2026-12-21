@@ -1,0 +1,13 @@
+import { readFileSync, existsSync } from 'node:fs';
+import assert from 'node:assert/strict';
+const paths=['index.html','research/index.html','papers/index.html','essays/index.html','about/index.html','404.html','assets/slides/ITCA_slides.pdf','assets/slides/20231021-STAMarker.pdf','favicon.svg'];
+for(const p of paths) assert(existsSync('dist/'+p),'Missing output: '+p);
+const home=readFileSync('dist/index.html','utf8');
+assert(home.includes('On the nature and limits of learning.'));
+assert(home.includes('Computational Biology'));
+assert(!home.includes('assets/photos/'));
+const papers=readFileSync('dist/papers/index.html','utf8');
+assert(papers.includes('10.1038/s41467-026-76829-1'));
+assert(papers.includes('10.1109/TPAMI.2026.3658839'));
+assert(papers.includes('10.1098/rsif.2025.1289'));
+console.log('Static route, publication, and asset smoke checks passed.');
