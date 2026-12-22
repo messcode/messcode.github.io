@@ -4,11 +4,11 @@ A text-first academic homepage with an editorial warm-white palette, a determini
 
 ## Preview and maintenance
 
-Use Node.js 24. Run `npm install`, `npm run dev`, or `npm run build && npm test && npm run preview`. The pull request workflow builds the site, runs a static smoke test and uploads the built website as a downloadable artifact. To preview the downloaded artifact, serve the extracted folder with `python3 -m http.server 8000` and open http://localhost:8000.
+Use Node.js 24. Run `npm ci`, `npm run dev`, or `npm run build && npm test && npm run preview`. The pull request workflow builds the site, runs a static smoke test and uploads the built website as a downloadable artifact. To preview the downloaded artifact, serve the extracted folder with `python3 -m http.server 8000` and open http://localhost:8000.
 
 - Papers: edit `src/data/papers.json`. The nine entries migrate six legacy entries and add three 2026 publications with DOI links. The list is not represented as an exhaustive Scholar export.
 - Essays: create a Markdown file in `src/content/essays/` with front matter as shown below. English and Chinese are supported; math uses remark-math and KaTeX. Figures can be stored under `public/assets/`.
-- Research text and bio are proposed editorial copy; review them before merging. No unpublished results or essay drafts have been added.
+- Set featuredOrder on homepage papers in display order. No unpublished results or essay drafts have been added.
 
 Example essay front matter (do not commit confidential drafts to a public repository):
 
@@ -24,11 +24,12 @@ draft: false
 
 The legacy Jekyll files remain for rollback and are not included in the Astro output. The existing two PDF slide files are copied into the new public directory without changing their URLs.
 
-## Release checklist (do not merge until reviewed)
+## Release and recovery
 
-1. Review the preview and confirm CI succeeds; commit a generated package-lock.json after successful npm installation, then switch CI to npm ci.
-2. Confirm the existing GitHub Pages configuration and select GitHub Actions as its source for the Astro rollout. Do this in coordination with merging the PR, not during preview.
-3. Verify the existing custom domain zhangchihao.com and deploy on it first. The default Astro site URL and public/CNAME intentionally preserve it.
-4. For the new domain, verify domain ownership and DNS with GitHub Pages, then coordinate changing the repository Pages custom domain, the root and public CNAME files, and the default URL in astro.config.mjs to thelearnable.org. Confirm HTTPS and retain the old domain with a path-preserving redirect if possible. DNS and Pages settings are not modified by this PR.
+Use a stable lowercase filename such as first-essay.md for /essays/first-essay/. Use zh-CN for Chinese. Keep private drafts outside Git. Check inline $x$ and display $$ math in preview.
 
-The main-branch workflow deploys only from main; PR runs never publish. No analytics are added. The hero is an illustrative synthetic heteroscedastic model, not an experimental result.
+Run node scripts/check-essays.mjs before npm run build, npm test and node scripts/browser-preview.mjs. The fixture check clears dist. Only main publishes dist via GitHub Actions. Verify the home page, four sections, a missing URL and both slide downloads after deployment.
+
+First deploy on zhangchihao.com. For migration verify the apex in account Pages settings and retain the TXT. Set the repository Pages domain before adding DNS-only web records. Match astro.config.mjs and both CNAME files to the active domain. Actions uses the Pages setting. Check apex and www certificates before enforcing HTTPS. Preserve paths and queries when forwarding the previous domain.
+
+For recovery redeploy a known good main workflow or revert the faulty change through a reviewed PR. To recover Jekyll, restore the tree at d5d8712f59fbb221a3dd6adbf0d67b3786d6ab11 through a recovery PR and select main / (root) as the branch source. Restore the matching Pages domain and DNS, then check links and TLS. Keep both domain verifications.

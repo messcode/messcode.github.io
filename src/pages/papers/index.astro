@@ -4,7 +4,7 @@ import PaperList from '../../components/PaperList.astro';
 import papers from '../../data/papers.json';
 const years=[...new Set(papers.map(p=>p.year))];
 ---
-<Base title="Papers"><h1>Papers</h1><p class="lead">Publications and related materials.</p>
+<Base title="Papers"><h1>Papers</h1><p class="lead">Selected publications and related materials.</p>
 <p><a href="https://scholar.google.com/citations?user=KTcg420AAAAJ&amp;hl=en">Google Scholar</a> for the broader and most up-to-date publication record.</p>
 {years.map(year=><section><h2 class="year">{year}</h2><PaperList papers={papers.filter(p=>p.year===year)}/></section>)}
 </Base>

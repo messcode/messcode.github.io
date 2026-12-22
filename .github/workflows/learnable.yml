@@ -16,13 +16,7 @@ jobs:
         with:
           node-version: 24
       - name: Install
-        run: |
-          if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
-      - name: Capture dependency lock
-        uses: actions/upload-artifact@v6
-        with:
-          name: learnable-dependency-lock
-          path: package-lock.json
+        run: npm ci --no-audit --no-fund
       - name: Verify essay rendering
         run: node scripts/check-essays.mjs
       - run: npm run build
@@ -41,7 +35,7 @@ jobs:
           name: learnable-static-preview
           path: dist/
       - name: Upload Pages artifact
-        if: github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist/
@@ -59,27 +53,3 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v5
-  lock-bootstrap:
-    # One-time maintenance on the approved redesign branch only.
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'redesign/learnable'
-    needs: build
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-      - uses: actions/download-artifact@v5
-        with:
-          name: learnable-dependency-lock
-          path: /tmp/learnable-lock
-      - name: Commit generated lockfile to redesign branch
-        run: |
-          if [ -f package-lock.json ]; then exit 0; fi
-          cp /tmp/learnable-lock/package-lock.json package-lock.json
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add package-lock.json
-          git commit -m 'Lock Learnable dependencies from verified CI build'
-          git push origin HEAD:refs/heads/redesign/learnable
