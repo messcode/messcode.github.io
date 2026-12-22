@@ -1,0 +1,32 @@
+---
+import '../styles/site.css';
+import 'katex/dist/katex.min.css';
+const { title = 'learnable.', description = 'On the nature and limits of learning.', lang = 'en', home = false } = Astro.props;
+const links = [['Research','/research/'],['Papers','/papers/'],['Essays','/essays/'],['About','/about/']];
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#f8f7f3" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  {path.startsWith('/404') ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={new URL(path, Astro.site)} />}
+  <title>{home ? 'learnable. — Chihao Zhang' : title + ' — learnable.'}</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="/" aria-label="Learnable home">learnable.</a>
+    <nav aria-label="Main navigation">
+      {links.map(([label,href]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+    </nav>
+  </header>
+  <main id="main" class:list={[home ? 'home' : 'inner']}><slot /></main>
+  <footer class="site-footer">
+    <span>Chihao Zhang</span><span><a href="https://scholar.google.com/citations?user=KTcg420AAAAJ&amp;hl=en">Scholar</a> · <a href="https://github.com/messcode">GitHub</a> · <a href="mailto:zhangchihao@amss.ac.cn">Email</a></span>
+  </footer>
+</body>
+</html>

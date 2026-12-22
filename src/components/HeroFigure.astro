@@ -1,0 +1,21 @@
+---
+// A deterministic illustration of a heteroscedastic observation model:
+// y = smooth mean(x) + sigma(x) * standardized bounded noise.
+// Not a figure from an experiment or a claim about learning dynamics.
+let seed = 72391;
+const random = () => { seed = (Math.imul(seed,1664525)+1013904223) >>> 0; return seed / 4294967296; };
+const points = Array.from({length:91},(_,i)=>{
+  const t=i/90, x=24+1152*t;
+  const sigma=8+103*Math.pow(Math.abs(2*t-1),1.25);
+  const noise=(random()+random()+random()-1.5)*1.15;
+  return {x,y:130+12*Math.sin(t*4*Math.PI)+sigma*noise};
+});
+---
+<figure class="hero-figure">
+  <svg viewBox="0 0 1200 260" role="img" aria-labelledby="figure-title figure-desc">
+    <title id="figure-title">Structure and uncertainty</title>
+    <desc id="figure-desc">Illustrative synthetic observations around a horizontal reference, with less dispersion in the center and more at either side. Not experimental data.</desc>
+    <path d="M0 130 H1200" fill="none" stroke="#b9bfbc" stroke-width="2.3" stroke-dasharray="11 15"/>
+    {points.map(p=><circle cx={p.x} cy={p.y} r="7.1" fill="#82969f" opacity=".77"/>)}
+  </svg>
+</figure>

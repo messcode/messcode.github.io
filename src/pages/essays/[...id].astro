@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths(){
+  const essays=await getCollection('essays',({data})=>!data.draft);
+  return essays.map(essay=>({params:{id:essay.id},props:{essay}}));
+}
+const { essay }=Astro.props;
+const { Content }=await render(essay);
+---
+<Base title={essay.data.title} description={essay.data.description} lang={essay.data.lang}>
+<article class="essay"><p><a href="/essays/">← Essays</a></p><h1>{essay.data.title}</h1><p class="meta">Chihao Zhang · <time datetime={essay.data.date.toISOString()}>{essay.data.date.toISOString().slice(0,10)}</time></p><div class="prose"><Content/></div></article>
+</Base>

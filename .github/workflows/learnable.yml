@@ -1,0 +1,55 @@
+name: Learnable build and preview
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Install
+        run: npm ci --no-audit --no-fund
+      - name: Verify essay rendering
+        run: node scripts/check-essays.mjs
+      - run: npm run build
+      - run: npm test
+      - name: Install preview browser
+        run: npx playwright install --with-deps chromium
+      - name: Browser smoke test and screenshots
+        run: node scripts/browser-preview.mjs
+      - uses: actions/upload-artifact@v6
+        if: always() && hashFiles('preview/*.png') != ''
+        with:
+          name: learnable-browser-preview
+          path: preview/
+      - uses: actions/upload-artifact@v6
+        with:
+          name: learnable-static-preview
+          path: dist/
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5

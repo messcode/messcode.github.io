@@ -1,0 +1,81 @@
+[
+  {
+    "year": 2026,
+    "title": "STADiffuser: high-fidelity simulation and full-view 3D modeling of spatial transcriptomics",
+    "authors": "Chihao Zhang, Shihua Zhang",
+    "venue": "Nature Communications 17, 9911",
+    "url": "https://doi.org/10.1038/s41467-026-76829-1",
+    "code": "https://github.com/zhanglabtools/STADiffuser",
+    "summary": "Generative modeling and reconstruction of spatial transcriptomic data.",
+    "featuredOrder": 2
+  },
+  {
+    "year": 2026,
+    "title": "Dynamical Causality Under Latent Confounders for Biological Network Reconstruction",
+    "authors": "Jinling Yan, Shao-Wu Zhang, Chihao Zhang, Weitian Huang, Jifan Shi, Luonan Chen",
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 48(6), 6703–6719",
+    "url": "https://doi.org/10.1109/TPAMI.2026.3658839",
+    "summary": "Dynamical causal inference with unobserved confounders.",
+    "featuredOrder": 3
+  },
+  {
+    "year": 2026,
+    "title": "IC2: interventional dynamical causality under latent confounders",
+    "authors": "Jinling Yan, Shao-Wu Zhang, Jifan Shi, Chihao Zhang, Luonan Chen",
+    "venue": "Journal of the Royal Society Interface 23(240), 20251289",
+    "url": "https://doi.org/10.1098/rsif.2025.1289"
+  },
+  {
+    "year": 2024,
+    "title": "Matrix normal PCA for interpretable dimension reduction and graphical noise modeling",
+    "authors": "Chihao Zhang, Kuo Gai, Shihua Zhang",
+    "venue": "Pattern Recognition 154, 110591",
+    "url": "https://doi.org/10.1016/j.patcog.2024.110591",
+    "summary": "Dimension reduction in the presence of structured noise.",
+    "featuredOrder": 4
+  },
+  {
+    "year": 2023,
+    "title": "STAMarker: determining spatial domain-specific variable genes with saliency maps in deep learning",
+    "authors": "Chihao Zhang, Kangning Dong, Kazuyuki Aihara, Luonan Chen, Shihua Zhang",
+    "venue": "Nucleic Acids Research 51(20), e103",
+    "url": "https://doi.org/10.1093/nar/gkad801",
+    "slides": "/assets/slides/20231021-STAMarker.pdf",
+    "summary": "Identifying genes associated with spatial domains.",
+    "code": "https://github.com/zhanglabtools/STAMarker"
+  },
+  {
+    "year": 2022,
+    "title": "Information-theoretic Classification Accuracy: A Criterion that Guides Data-driven Combination of Ambiguous Outcome Labels in Multi-class Classification",
+    "authors": "Chihao Zhang, Yiling Elaine Chen, Shihua Zhang, Jingyi Jessica Li",
+    "venue": "Journal of Machine Learning Research 23(341), 1–65",
+    "url": "https://www.jmlr.org/papers/v23/21-1150.html",
+    "code": "https://github.com/JSB-UCLA/ITCA",
+    "slides": "/assets/slides/ITCA_slides.pdf",
+    "summary": "Choosing outcome groupings according to their predictive information.",
+    "featuredOrder": 1
+  },
+  {
+    "year": 2022,
+    "title": "Distributed Bayesian Matrix Decomposition for Big Data Mining and Clustering",
+    "authors": "Chihao Zhang, Yang Yang, Wei Zhou, Shihua Zhang",
+    "venue": "IEEE Transactions on Knowledge and Data Engineering 34(8), 3701–3713",
+    "url": "https://doi.org/10.1109/TKDE.2020.3029582",
+    "code": "https://github.com/messcode/dbmd"
+  },
+  {
+    "year": 2021,
+    "title": "Robust Bayesian matrix decomposition with mixture of Gaussian noise",
+    "authors": "Haohui Wang, Chihao Zhang, Shihua Zhang",
+    "venue": "Neurocomputing 449, 108–116",
+    "url": "https://doi.org/10.1016/j.neucom.2021.04.004"
+  },
+  {
+    "year": 2021,
+    "title": "Bayesian Joint Matrix Decomposition for Data Integration with Heterogeneous Noise",
+    "authors": "Chihao Zhang, Shihua Zhang",
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 43(4), 1184–1196",
+    "url": "https://doi.org/10.1109/tpami.2019.2946370",
+    "summary": "Learning shared structure from heterogeneous data sources."
+  }
+]
