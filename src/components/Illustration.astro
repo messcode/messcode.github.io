@@ -1,0 +1,116 @@
+---
+interface Props { kind: 'resolution' | 'generalization' | 'discovery' }
+const { kind } = Astro.props;
+const captions = {
+  resolution: 'The same synthetic observations, grouped at three levels of detail.',
+  generalization: 'Both curves pass through every training point.',
+  discovery: 'A later measurement could distinguish a sustained response from a pulse.',
+};
+const indices = {resolution: 1, generalization: 2, discovery: 3};
+// The same six small clouds are redrawn in each panel, without resampling.
+const centers = [[44,56,-32],[92,41,18],[51,125,16],[99,137,-31],[171,73,39],[181,122,-37]];
+const dots = centers.map((_,j)=>Array.from({length:17},(_,i)=>{
+  const t=i*2.39996+j*1.6;
+  const r=Math.sqrt(i/17)*(0.91+0.08*Math.sin(7*t));
+  return [17.6*r*Math.cos(t),13.4*r*Math.sin(t)];
+}));
+const boundaries=[
+  centers.map(([x,y,a])=>[x,y,23,18,a]),
+  [[68,48,51,24,-16],[75,131,51,25,13],[176,98,51,26,77]],
+  [[71,89,80,63,80],[176,98,51,26,77]]
+];
+const sequence = (n:number) => Array.from({length:n+1},(_,i)=>i/n);
+const line = (fn:(t:number)=>number[],n=240) => 'M'+sequence(n).map(t=>fn(t).map(v=>v.toFixed(2)).join(',')).join(' L');
+// A perturbation with zeros exactly at the training inputs i/10.
+const fit = (t:number, extra=false) => [
+  15+312*t, 94-43*Math.sin(2.22*Math.PI*t-.73)-14*t+
+  (extra ? Math.sin(10*Math.PI*t)*(23+12*Math.sin(5*Math.PI*t+1)) : 0)
+];
+const rise = (t:number)=>186-135*(1-Math.exp(-7*t*t*4));
+const time = (t:number)=>25+676*t;
+const pulse = (t:number)=>rise(t)+116*(1-Math.exp(-14*Math.max(0,t-.43)**2));
+const measured=[0,.042,.078,.109,.141,.18,.21,.237,.275,.30,.343,.38,.411];
+const offsets=[-1,6,-8,5,-6,9,-4,7,-7,2,6,-6,3];
+---
+<figure class={kind}>
+  {kind==='resolution' && <div class="panels">
+    {boundaries.map((group,i)=><div>
+      <svg viewBox="0 0 228 180" role="img" aria-label={'The same synthetic points enclosed by '+group.length+' ellipses'}>
+        {group.map(([x,y,rx,ry,a])=><ellipse cx={x} cy={y} rx={rx} ry={ry} transform={'rotate('+a+' '+x+' '+y+')'}/>)}
+        {centers.map(([x,y,a],j)=><g transform={'translate('+x+' '+y+') rotate('+a+')'}>
+          {dots[j].map(([dx,dy],k)=><circle cx={dx} cy={dy} r="2.48" opacity={.63+.32*Math.sin(k*2+j)**2}/>)}
+        </g>)}
+      </svg>
+      <span>{group.length} groups</span>
+    </div>)}
+  </div>}
+  {kind==='generalization' && <div class="panels">
+    {['Smooth fit','Oscillating fit'].map((label,i)=><div>
+      <svg viewBox="0 5 342 164" role="img" aria-label={label+' through eleven identical synthetic training observations'}>
+        <path class="guide" d="M2 90H340"/>
+        <path class="curve" d={line(t=>fit(t,!!i))}/>
+        {sequence(10).map(t=><circle class="sample" cx={fit(t)[0]} cy={fit(t)[1]} r="5.6"/>)}
+      </svg>
+      <span>{label}</span>
+    </div>)}
+  </div>}
+  {kind==='discovery' && <div class="timeline">
+    <svg viewBox="0 0 744 229" role="img" aria-label="Synthetic gene activity rises over time. A lasting response and a pulse agree early, then predict different values at the same later time.">
+      <path class="axis" d="M15 211 H726 l-7 -4 M726 211 l-7 4"/>
+      <path class="guide" d={'M'+time(.82)+' 25 V211'}/>
+      <path class="curve" d={line(t=>[time(t),rise(t)])}/>
+      <path class="curve alternate" d={line(u=>{const t=.43+.57*u;return [time(t),pulse(t)]})}/>
+      {measured.map((t,i)=><circle class="sample" cx={time(t)} cy={rise(t)+offsets[i]} r="5.6"/>)}
+      {[rise,pulse].map(fn=><circle class="prediction" cx={time(.82)} cy={fn(.82)} r="7"/>)}
+    </svg>
+    <span class="known">Observed</span><span class="future">Next measurement</span>
+    <span class="sustained">Sustained</span>
+    <span class="pulse">Pulse</span>
+    <span class="time">Time</span>
+  </div>}
+  <figcaption><em>Fig. {indices[kind]}</em> {captions[kind]}</figcaption>
+</figure>
+<style>
+  figure { margin:36px -24px 34px; color:var(--muted); font-size:15px; text-align:center; line-height:1.45 }
+  .panels { display:flex; gap:5%; align-items:flex-end }
+  .panels div { flex:1; min-width:0 }
+  svg { width:100%; display:block; margin-bottom:8px }
+  circle { fill:var(--point) }
+  ellipse { fill:var(--point); fill-opacity:.055; stroke:#8098a2; stroke-width:1.35 }
+  path { fill:none; stroke-linecap:round; stroke-linejoin:round }
+  .curve { stroke:var(--accent); stroke-width:2.45 }
+  .alternate { stroke:#6c797a; stroke-dasharray:8 7 }
+  .sample { stroke:var(--paper); stroke-width:1.8 }
+  .prediction { fill:var(--paper); stroke:var(--accent); stroke-width:2.5 }
+  .axis,.guide { stroke:#b0b9b7; stroke-width:1.35 }
+  .guide { stroke-dasharray:5 7 }
+  .timeline { position:relative; padding:12px 0 0 }
+  .timeline span { position:absolute; transform:translateX(-50%); white-space:nowrap }
+  .known { left:22%; bottom:15% }
+  .future { left:77.85%; top:0 }
+  .sustained { left:52%; bottom:81% }
+  .pulse { left:62%; top:75% }
+  .time { left:95%; top:96% }
+  figcaption { margin:22px auto 0; text-wrap:balance; max-width:92% }
+  .discovery figcaption { margin-top:32px }
+  em { margin-right:6px; color:var(--accent); font-family:var(--serif); font-size:1.08em }
+  @media(max-width:850px){figure{margin-inline:0}}
+  @media(max-width:600px){
+    figure { margin:26px -6px; font-size:13px }
+    .panels {gap:2%}
+    ellipse { stroke-width:2 }
+    .resolution circle { r:3.2px }
+    .curve { stroke-width:3.2 }
+    .sample { r:6.4px }
+    .timeline { padding-top:21px }
+    .timeline .sample { r:7.5px }
+    .prediction { r:9px; stroke-width:3 }
+    .axis,.guide { stroke-width:2 }
+    .known { left:30%; bottom:12% }
+    .future {top:0;left:76%}
+    .sustained {left:43%;bottom:72%}
+    .pulse {left:60%;top:72%}
+    .time {top:97%;left:93%}
+    figcaption { font-size:14px; margin-top:15px }
+  }
+</style>

@@ -1,8 +1,11 @@
 ---
-const themes=[
-{title:'What can be learned from biological data?',body:'How do statistical models help us identify meaningful biological structure, determine the resolution supported by the data, and distinguish signal from noise?'},
-{title:'What do learning systems actually learn?',body:'I am interested in how training conditions shape representations, geometry, and generalization, and in the distinction between learning shared structure and fitting individual observations.'},
-{title:'How can AI contribute to scientific discovery?',body:'I explore how computational methods and intelligent systems can support the formulation, analysis, and interpretation of scientific questions.'}
-];
+import { questions } from '../data/questions';
 ---
-{themes.map(t=><div class="research-item"><h3>{t.title}</h3><p>{t.body}</p></div>)}
+<ul class="questions">
+  {questions.map(({ id, title }) => <li><a href={'/research/#' + id}>{title}</a></li>)}
+</ul>
+<style>
+  .questions { list-style:none; margin:0; padding:0; display:grid; gap:14px }
+  a { color:var(--ink); text-decoration:none; font-size:clamp(18px,2vw,20px); font-weight:600; letter-spacing:-.02em; line-height:1.4; display:inline-block; text-wrap:balance }
+  a:hover, a:focus-visible { color:var(--accent); text-decoration:underline }
+</style>
