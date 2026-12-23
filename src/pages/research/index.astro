@@ -1,10 +1,56 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ResearchThemes from '../../components/ResearchThemes.astro';
+import Illustration from '../../components/Illustration.astro';
+import { questions } from '../../data/questions';
+import papers from '../../data/papers.json';
+const related = ['ITCA', 'Matrix normal PCA', 'STAMarker'].map((label,i) => ({
+  label, url: papers.find(p => p.title.startsWith(['Information-theoretic', 'Matrix normal PCA', 'STAMarker'][i]))!.url
+}));
 ---
-<Base title="Research"><h1>Research</h1>
-<p class="lead">My research brings statistical learning and computational biology together to investigate the possibilities and limits of learning from data.</p>
-<ResearchThemes/>
-<section class="section"><h2>Selected published work</h2>
-<p>My work on biological data includes statistical criteria for outcome grouping, matrix decomposition and noise modeling, and methods for spatial transcriptomics. See <a href="/papers/">papers</a> for publications, code, and slides.</p></section>
+<Base title="Research" description="Three questions about biological variation, generalization, and how to choose the next observation.">
+  <article>
+    <h1>Research</h1>
+    <p class="lead">My work in statistical learning and computational biology begins with a question about evidence. When we find a pattern in data, how far can we trust it?</p>
+
+    <section id={questions[0].id}>
+      <h2>{questions[0].title}</h2>
+      <p>How many kinds of cells are there in a tissue? Two cells that look alike under a microscope may express very different genes. Even with the same measurements, we might group cells one way to describe the architecture of a tissue and another to predict its response to treatment.</p>
+      <Illustration kind="resolution"/>
+      <p>I am interested in how finely we can distinguish biological populations. One way to approach this question is to ask whether we can recover those distinctions in new samples.</p>
+      <p>There is a catch. If we merge two labels that a classifier often confuses, its accuracy can rise even though we have learned nothing new about the cells. Take this to the extreme and give every cell the same label. Prediction becomes perfect, and the prediction tells us nothing.</p>
+      <p>In our work on <a href={related[0].url}>ITCA</a>, we studied how to weigh gains in accuracy against the information lost when labels are combined.</p>
+      <aside>Related work {related.slice(1).map(p=><a href={p.url}>{p.label}</a>)}</aside>
+    </section>
+
+    <section id={questions[1].id}>
+      <h2>{questions[1].title}</h2>
+      <p>Imagine two models that make exactly the same prediction at every point in a training set. Between those points, they can disagree almost everywhere. What led each model to fill in the gaps the way it did?</p>
+      <Illustration kind="generalization"/>
+      <p>The smoother curve may look more plausible. That judgment already assumes something about how the observations were generated. If the underlying process oscillates rapidly, the extra turns could matter.</p>
+      <p>I study how training conditions shape the way a model represents its inputs. I am particularly interested in the geometry of these representations. Which observations become neighbors as training proceeds? If we train again on a different sample, which of those relationships survive?</p>
+    </section>
+
+    <section id={questions[2].id}>
+      <h2>{questions[2].title}</h2>
+      <p>Suppose a gene becomes more active after a stimulus. One explanation predicts a lasting change. Another predicts a brief pulse. Early on, both predict the same rise. If we could take just one more measurement, when should we take it?</p>
+      <Illustration kind="discovery"/>
+      <p>To choose a useful time, we need to know how far apart the predictions are and how much the measurement might vary. A large difference can be hard to detect if the observations at that time are especially noisy.</p>
+      <p>This is one role I see for AI in science. Given a proposed explanation, can a system suggest a credible alternative, work out where their predictions differ, and identify an observation that would help us decide between them?</p>
+    </section>
+  </article>
 </Base>
+<style>
+  article { max-width: 744px; margin: auto }
+  .lead { text-wrap:pretty; margin-bottom:0 }
+  section { scroll-margin-top:48px; margin-top:64px }
+  section + section { border-top:1px solid var(--line); padding-top:64px }
+  h2 { text-wrap:balance }
+  section p { line-height:1.76; font-size:18px; text-wrap:pretty; margin:1em 0 }
+  aside { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:15px; color:var(--muted); margin-top:26px }
+  @media(max-width:600px){
+    section { margin-top:42px; scroll-margin-top:24px }
+    section + section { padding-top:42px }
+    section p { font-size:17px; line-height:1.68 }
+    aside { gap:4px 13px }
+  }
+</style>

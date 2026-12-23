@@ -12,16 +12,29 @@ const essays=(await getCollection('essays',({data})=>!data.draft)).sort((a,b)=>b
   <section class="hero" aria-label="Learnable introduction">
     <div><h1>learnable.</h1><p class="tagline">On the nature and limits of learning.</p></div>
     <HeroFigure/>
-    <div><p class="hero-name">Chihao Zhang</p><p class="fields">Statistical Learning <span>·</span> Computational Biology <span>·</span> Scientific Discovery</p></div>
-    <a class="down" href="#research" aria-label="Read about my research"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+    <p class="fields">Statistical Learning <span>·</span> Computational Biology <span>·</span> Scientific Discovery</p>
+    <a class="down" href={essays.length ? '#essays' : '#research'} aria-label={essays.length ? 'Read the latest essays' : 'Explore research'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
   </section>
-  <div class="home-content" id="research">
-    <section class="section"><div class="section-heading"><h2>Research</h2><a href="/research/">More about research →</a></div>
-    <p class="lead">I study what can be learned from data and what learning systems actually learn, with a particular interest in biological systems.</p>
-    <p>Chihao Zhang, Academy of Mathematics and Systems Science, Chinese Academy of Sciences.</p>
+  <div class="home-content">
+    {essays.length > 0 && (
+      <section class="section" id="essays">
+        <div class="section-heading"><h2>Essays</h2><a href="/essays/">All essays →</a></div>
+        <ul class="essay-list">
+          {essays.map(({id, data}) => (
+            <li lang={data.lang}>
+              <h3><a href={`/essays/${id}/`}>{data.title}</a></h3>
+              <p>{data.description}</p>
+              <time lang="en" class="meta" datetime={data.date.toISOString().slice(0,10)}>
+                {data.date.toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric', timeZone:'UTC'})}
+              </time>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+    <section class="section" id="research"><div class="section-heading"><h2>Research</h2><a href="/research/">Explore research →</a></div>
+    <p class="lead">I study the nature and limits of learning, with a particular interest in biological systems.</p>
     <ResearchThemes/></section>
     <section class="section"><div class="section-heading"><h2>Selected papers</h2><a href="/papers/">More papers →</a></div><PaperList papers={selected} compact/></section>
-    <section class="section"><div class="section-heading"><h2>Essays</h2><a href="/essays/">All essays →</a></div>
-    {essays.length ? <ul class="essay-list">{essays.map(e=><li><a href={'/essays/'+e.id+'/'}>{e.data.title}</a><p class="meta">{e.data.description}</p></li>)}</ul> : <p class="muted">Occasional essays on learning, inference, and scientific discovery. No essays published yet.</p>}</section>
   </div>
 </Base>

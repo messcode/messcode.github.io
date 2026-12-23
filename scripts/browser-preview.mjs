@@ -23,8 +23,12 @@ try {
       if(route==='/'){
         assert(await page.locator('.hero-figure circle').count()===91);
         assert(await page.locator('.hero img').count()===0);
+        assert.deepEqual(await page.locator('nav a').allTextContents(),['Essays','Research','Papers','About']);
+        assert(!(await page.locator('.hero').innerText()).includes('Chihao Zhang'));
+        const first=await page.locator('.home-content > section').first().getAttribute('id');
+        assert.equal(first,await page.locator('#essays').count() ? 'essays' : 'research');
         await page.locator('.down').click();
-        assert(new URL(page.url()).hash==='#research','Scroll link broken');
+        assert(new URL(page.url()).hash==='#'+first,'Scroll link broken');
       }
     }
     await page.close();
